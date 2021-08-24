@@ -1,4 +1,4 @@
-📚 This guide explains the details of the AOT Dataset 🚀. UPDATED 24 August 2021.
+*📚 This guide explains the details of the AOT Dataset 🚀. UPDATED 24 August 2021.*
 
 # 📖 Airborne object tracking dataset (AOT) description
 
@@ -9,7 +9,7 @@ Airborne objects usually appear quite small at the distances which are relevant 
 
 <center>
 
-![](https://github.com/VuongTuanKhanh/Funix-Capstone-Project/tree/main/images/flights_info.png?raw=true)
+![](https://github.com/VuongTuanKhanh/Funix-Capstone-Project/blob/main/images/flights_info.png)
 *Figure 1: Overview of the Airborne Object Tracking (AOT) dataset, more details in the "Data Diversity" section*
 
 </center>
@@ -22,7 +22,7 @@ Airborne objects usually appear quite small at the distances which are relevant 
 
 <center>
 
-![](https://github.com/VuongTuanKhanh/Funix-Capstone-Project/tree/main/images/challenge_description.gif?raw=true)
+![](https://github.com/VuongTuanKhanh/Funix-Capstone-Project/blob/main/images/challenge_description.gif)
 
 *Video 1: Flight sequence of the drone, with other airborne objects annotated*
 </center>
@@ -33,7 +33,7 @@ A unique feature of **AOT** compared to comparable existing datasets is the wide
 
 <center>
 
-![](https://github.com/VuongTuanKhanh/Funix-Capstone-Project/tree/main/images/multi_object.png?raw=true)
+![](https://github.com/VuongTuanKhanh/Funix-Capstone-Project/blob/main/images/multi_objects.png)
 
 *Figure 2: Samples images showcasing the diversity in AOT dataset*
 
@@ -74,3 +74,14 @@ Table 1 below provides an overview of the objects present in the dataset. There 
 *Table 1: Types and distribution of airborne object labels*
 
 </center>
+
+# 📜Data collection process
+During a given data capture, the two sensor-equipped aircraft perform several **planned** rectilinear encounters, repositioning in between maneuvers. This large single data record is then split into digestible sequences of 120 seconds. Due to those cuts in the original record, individual sequences may comprise a mix of: rectilinear approaches, steep turns, with or without the aircraft in sight. As an example, it is possible to have a single rectilinear approach split across two sequences. In addition to the planned aircraft, a given sequence might contain other unplanned airborne objects like birds and small airplanes, or even no airborne objects.
+
+# 🗄 Data format
+The data obtained from two front-facing cameras, the Inertial Navigation System (INS), and the GPS provide the onboard imagery, the orientation and position of the aircraft. The provided dataset will therefore include:
+
+1. Front-view, low-altitude videos (sampled as .png images at 10 FPS) 
+2. Distance to planned aircraft (calculated based on their GPS) 
+3. Manually labeled ground truth bounding boxes for all visible airborne objects.
+
