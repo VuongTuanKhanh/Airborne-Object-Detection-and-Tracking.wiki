@@ -1,4 +1,4 @@
-📚 This guide explains the details of the AOT Dataset 🚀. UPDATED 24 August 2021.
+📚 This guide explains the details of the evaluation benchmarks on the AOT Dataset 🚀. UPDATED 24 August 2021.
 
 # Airborne Detection and Tracking benchmark
 
