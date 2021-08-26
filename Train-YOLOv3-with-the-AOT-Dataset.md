@@ -56,14 +56,14 @@ In order to create a custom **YOLOv3** detector we will need the following:
 
 
 ```bash
-%%file ./cfg/yolov3_custom2.cfg
+%%file ./cfg/yolov3.cfg
 
 [net]
 # Testing
-batch=1
+batch=64
 subdivisions=64
 # Training
-batch=1
+batch=64
 subdivisions=64
 width=416
 height=416
@@ -858,6 +858,9 @@ Define parameters for class number, class name, path to training, testing, and b
 You can use the following commands:
 
 ```
+if not os.path.exists("./data/obj.data"):
+    os.mkdir("./data/obj.data")
+
 %%file ./data/obj.data
 
 classes = 1
@@ -874,6 +877,9 @@ backup = backup/
 You can use the following commands:
 
 ```
+if not os.path.exists("./data/obj.names"):
+    os.mkdir("./data/obj.names")
+
 %%file ./data/obj.names
 
 Airborne_Object
@@ -933,5 +939,5 @@ Then run this command to make `darknet` become executable
 
 We can kick off training from our last saved weights file so that we don't have to restart! WOOHOO! Just run the following command but with your backup location.
 ```
-!./darknet detector train data/obj.data cfg/yolov3_custom.cfg /mydrive/yolov3/backup/yolov3_custom_last.weights -dont_show
+!./darknet detector train data/obj.data cfg/yolov3.cfg /mydrive/yolov3/backup/yolov3_last.weights -dont_show
 ```
