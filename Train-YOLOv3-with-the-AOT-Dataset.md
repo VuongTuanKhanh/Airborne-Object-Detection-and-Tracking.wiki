@@ -52,7 +52,7 @@ In order to create a custom **YOLOv3** detector we will need the following:
     * Optional: In each of the three yolo layers in the `cfg`, change one line from random = 1 to random = 0 to speed up training but slightly reduce accuracy of model. Will also help save memory if you run into any memory issues.
     * You can use the following configuration:
 
-</details>
+<details>
 
 
 ```bash
