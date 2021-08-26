@@ -1,4 +1,4 @@
-*📚 This guide explains the details of the AOT Dataset 🚀. UPDATED 24 August 2021.*
+*📚 This guide explains the details of downloading process and directory structre of the AOT Dataset 🚀. UPDATED 24 August 2021.*
 
 # 📥 Accessing Training Dataset
 The complete training dataset size is nearly 13TB.
