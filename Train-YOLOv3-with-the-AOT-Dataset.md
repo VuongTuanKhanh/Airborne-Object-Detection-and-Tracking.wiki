@@ -894,6 +894,48 @@ if not os.path.exists("darknet53.conv.74"):
     yolo_v3.wget_package("darknet53.conv.74", "http://pjreddie.com/media/files/darknet53.conv.74")
 ```
 
+Refer to https://github.com/AlexeyAB/darknet for full instructions on setting up training on custom data. Minimally, you will have to do the following:
+
+- Create file `yolo-obj.cfg` with the same content as in `yolov4-custom.cfg` (or copy `yolov4-custom.cfg` to `yolo-obj.cfg`) and:
+  - change line batch to `batch=64`
+  - change line subdivisions to `subdivisions=16`
+  - change line max_batches to (`classes*2000`, but not less than number of training images and not less than `6000`), f.e. `max_batches=6000` if you train for 3 classes
+  - change line steps to 80% and 90% of max_batches, f.e. `steps=4800,5400`
+  - set network size `width=416` `height=416` or any value multiple of 32: https://github.com/AlexeyAB/darknet/blob/0039fd26786ab5f71d5af725fc18b3f521e7acfd/cfg/yolov3.cfg#L8-L9
+  - change line `classes=80` to your number of objects(2) in each of 3 [yolo]layers:
+https://github.com/AlexeyAB/darknet/blob/0039fd26786ab5f71d5af725fc18b3f521e7acfd/cfg/yolov3.cfg#L610
+https://github.com/AlexeyAB/darknet/blob/0039fd26786ab5f71d5af725fc18b3f521e7acfd/cfg/yolov3.cfg#L696
+https://github.com/AlexeyAB/darknet/blob/0039fd26786ab5f71d5af725fc18b3f521e7acfd/cfg/yolov3.cfg#L783
+ - change [filters=255] to filters=(classes + 5)x3 in the 3 [convolutional] before each [yolo] layer. For 2 classes, change this to 21. Keep in mind that it only has to be the last [convolutional] before each of the [yolo] layers.
+https://github.com/AlexeyAB/darknet/blob/0039fd26786ab5f71d5af725fc18b3f521e7acfd/cfg/yolov3.cfg#L603
+https://github.com/AlexeyAB/darknet/blob/0039fd26786ab5f71d5af725fc18b3f521e7acfd/cfg/yolov3.cfg#L689
+https://github.com/AlexeyAB/darknet/blob/0039fd26786ab5f71d5af725fc18b3f521e7acfd/cfg/yolov3.cfg#L776
+
+- Create file obj.names in the directory `build\darknet\x64\data\`, with objects names - each in new line. The file content should look like-
+```
+Airplane
+Helicopter
+```
+
+- Create file `obj.data` in the directory `build\darknet\x64\data\`, containing (where classes = number of objects):
+
+```
+classes = 2
+train  = data/train.txt
+valid  = data/test.txt
+names = data/obj.names
+backup = backup/
+```
+- Make sure (running the above cells already help you acheive this)
+ - Image files of your objects are in the directory `build\darknet\x64\data\obj\`
+ - Each image file has a corresponding label file with `.txt` extension containing `<object-class> <x_center> <y_center> <width> <height>`
+ - Create files `train.txt` and `test.txt` containing images filenames of the images.
+
+- Start training by using the command line: 
+```
+./darknet detector train data/obj.data yolo-obj.cfg yolov4.conv.137
+```
+
 # Train YOLOv3 with AOT dataset
 
 And now, it is the time to **Train Our Custom Object Detector!**
