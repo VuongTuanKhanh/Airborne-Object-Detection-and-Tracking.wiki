@@ -1,5 +1,7 @@
 *📚 This guide explains the details of the AOT Dataset 🚀. UPDATED 24 August 2021.*
 
+**Reference:** [https://www.aicrowd.com/challenges/airborne-object-tracking-challenge](https://www.aicrowd.com/challenges/airborne-object-tracking-challenge)
+
 # 📖 Airborne object tracking dataset (AOT) description
 
 **The Airborne Object Tracking (AOT)** dataset is a collection of flight sequences collected onboard aerial vehicles with high-resolution cameras. To generate those sequences, two aircraft are equipped with sensors and fly **planned** encounters *(e.g., Helicopter1 in Figure 1(a))*. The trajectories are designed to create a wide distribution of distances, closing velocities, and approach angles. In addition to the so-called **planned** aircraft, **AOT** also contains other **unplanned** airborne objects, which may be present in the sequences *(e.g., Airborne1 in Figure 1(a))*. Those objects are also labeled but their distance information is not available. 
