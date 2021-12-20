@@ -1,4 +1,6 @@
-*📚 This guide explains the details of downloading process and directory structre of the AOT Dataset 🚀. UPDATED 24 August 2021.*
+*📚 This guide explains the details of downloading process and directory structure of the AOT Dataset 🚀. UPDATED 24 August 2021.*
+
+**Reference:** [https://www.aicrowd.com/challenges/airborne-object-tracking-challenge](https://www.aicrowd.com/challenges/airborne-object-tracking-challenge)
 
 # 📥 Accessing Training Dataset
 The complete training dataset size is nearly 13TB.
