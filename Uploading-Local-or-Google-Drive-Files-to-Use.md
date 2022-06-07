@@ -62,7 +62,7 @@ You can do it easily by using our helper function `download()` or by right click
 
 This is useful if you want to download the **predictions.jpg** images that the object detector outputs. 
 
-```
+```python
 # use this to download a file  
 def download(path):
   from google.colab import files
